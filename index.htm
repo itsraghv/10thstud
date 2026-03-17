@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>the 10th studio</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* =========================================
+           DEADPAN MINIMALISM / BRUTALIST RESET
+           ========================================= */
+        html {
+            scroll-behavior: smooth;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            background-color: #ffffff;
+            color: #000000;
+            font-family: 'Lexend', sans-serif;
+            font-size: 18px; 
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        /* =========================================
+           TYPOGRAPHY & LINKS
+           ========================================= */
+        h1, h2, h3 {
+            text-transform: lowercase; 
+            letter-spacing: -1px;
+            margin-bottom: 0.5em;
+            font-weight: 700;
+        }
+        h1 {
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            line-height: 1.1;
+            margin-bottom: 10px; /* Tightened to sit closer to the ape */
+        }
+        h2 {
+            font-size: 2rem;
+            border-bottom: 4px solid #000000;
+            padding-bottom: 10px;
+            margin-top: 60px;
+            margin-bottom: 30px;
+        }
+        p {
+            margin-bottom: 25px;
+        }
+        a {
+            color: #000000;
+            font-weight: 700;
+            text-decoration: underline;
+            text-decoration-thickness: 2px;
+            text-underline-offset: 4px;
+        }
+        a:hover {
+            background-color: #FFD700; 
+        }
+
+        /* =========================================
+           LAYOUT: TOP-TO-BOTTOM SINGLE COLUMN
+           ========================================= */
+        .container {
+            max-width: 800px; 
+            margin: 0 auto;
+            padding: 60px 5%;
+        }
+
+        /* =========================================
+           UI ELEMENTS (Boxes, Lists, Images)
+           ========================================= */
+        .image-box {
+            width: 100%;
+            height: 350px;
+            background-color: #f4f4f4;
+            border: 6px solid #000000;
+            margin: 20px 0 40px 0; /* Spacing adjusted for the new placement */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            box-shadow: 8px 8px 0px #000000;
+            text-transform: uppercase;
+        }
+        
+        ul, ol {
+            margin-bottom: 30px;
+            padding-left: 20px;
+        }
+        li {
+            margin-bottom: 10px;
+        }
+        
+        /* The 10 Commandments List */
+        .commandments {
+            list-style-type: decimal-leading-zero;
+            font-weight: 700;
+            background-color: #f4f4f4;
+            border: 4px solid #000000;
+            padding: 30px 30px 30px 60px;
+            box-shadow: 6px 6px 0px #000000;
+        }
+        .commandments li {
+            padding-left: 10px;
+        }
+
+        /* =========================================
+           FAQ ACCORDION
+           ========================================= */
+        details {
+            border: 4px solid #000000;
+            margin-bottom: 15px;
+            background-color: #ffffff;
+            box-shadow: 4px 4px 0px #000000;
+        }
+        summary {
+            font-weight: 700;
+            padding: 20px;
+            cursor: pointer;
+            background-color: #f4f4f4;
+            list-style: none; 
+            position: relative;
+        }
+        summary::-webkit-details-marker {
+            display: none; 
+        }
+        summary::before {
+            content: "+";
+            position: absolute;
+            right: 20px;
+            font-size: 1.5rem;
+            line-height: 1;
+        }
+        details[open] summary::before {
+            content: "−";
+        }
+        details[open] summary {
+            border-bottom: 4px solid #000000;
+            background-color: #FFD700; 
+        }
+        .faq-answer {
+            padding: 20px;
+        }
+.intro-image {
+            width: 350px; /* This makes it small and punchy */
+            max-width: 90%; 
+            height: auto;
+            margin: 30px auto 40px auto; /* Centers the monkey */
+            image-rendering: pixelated; 
+            display: block; 
+        }
+.style-gallery {
+            display: flex;
+            gap: 15px;
+            margin: 20px 0 40px 0;
+            width: 100%;
+        }
+        .style-gallery img {
+            flex: 1; /* Makes all three images equal width */
+            width: 33%; /* Fallback */
+            border: 4px solid #000000;
+            box-shadow: 4px 4px 0px #000000;
+            height: auto;
+            image-rendering: pixelated;
+            object-fit: cover; /* Ensures they all line up even if aspect ratios differ */
+        }
+
+        /* Mobile Fix: Stack them if the screen is too small */
+        @media (max-width: 600px) {
+            .style-gallery {
+                flex-direction: column;
+            }
+            .style-gallery img {
+                width: 100%;
+            }
+        }
+.video-container {
+    width: 100%;
+    position: relative;
+    border: 6px solid #000000;
+    margin: 30px 0;
+    background-color: #000;
+    /* This keeps the 16:9 aspect ratio for embeds */
+    aspect-ratio: 16 / 9; 
+}
+
+.video-container video, 
+.video-container iframe {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+.video-caption {
+            font-size: 14px; /* Slightly smaller to look like a caption */
+            margin-top: -25px; /* Pulls it up close to the video box shadow */
+            margin-bottom: 25px;
+            color: #555555;
+            text-transform: lowercase; /* Matches your h2 style */
+        }
+        
+        .video-caption a {
+            text-decoration: none;
+            border-bottom: 1px solid #000;
+        }
+
+        .video-caption a:hover {
+            background-color: #FFD700;
+        }
+.image-caption {
+            font-size: 14px;
+            margin-top: -30px; /* Pulls it up close to the style-gallery shadows */
+            margin-bottom: 25px;
+            color: #555555;
+            text-transform: lowercase;
+        }
+        
+        .image-caption a {
+            text-decoration: none;
+            border-bottom: 1px solid #000;
+        }
+
+        .image-caption a:hover {
+            background-color: #FFD700;
+        }
+    </style>
+</head>
+<body>
+
+    <section class="container">
+        <h1>The 10th Studio</h1>
+        
+        <img src="ape-drawing.png" alt="oversimple ape drawing" class="intro-image">
+        
+        <p>We explain complex things using poorly drawn monkeys.</p>
+        <p>We are brand new. We have no office. But we have a clear direction, and we are hiring.</p>
+        
+        <p>
+            <a href="#studio">read about the studio</a> &nbsp;&nbsp;&nbsp;&nbsp; 
+            <a href="#jobs">see open jobs</a>
+        </p>
+    </section>
+
+    <section class="container" id="studio">
+        <h2>about us</h2>
+        
+        <p>I'm Shay. I started this studio with a friend in 2025. Our goal is simple: explain confusing concepts simply.</p>
+        <p>So we experimented with a few styles:</p>
+<div class="style-gallery">
+    <img src="troops-fire.png" alt="War style animation">
+    <img src="troll-face.png" alt="Troll face style animation">
+    <img src="stick-figure.png" alt="Stick figure style animation">
+</div>
+<p class="image-caption">
+    artists: 
+    <a href="https://www.artstation.com/jasongiraldo">Jason Giraldo</a>,
+    <a href="https://richard_clark.artstation.com/projects">Richard Clark</a>, &
+<a href="https://sites.google.com/view/jakebode/characters?authuser=0">Bode</a>
+</p>
+<p> created a short:</p>
+<div class="video-container">
+    <iframe 
+        src="https://www.youtube.com/embed/MAvHgmewRDM" 
+        frameborder="0" 
+        allow="autoplay; encrypted-media" 
+        allowfullscreen>
+    </iframe>
+</div>
+<p class="video-caption">
+    animator: 
+    <a href="https://youtu.be/1e_-a1gfiFs?si=1uVj1r1fVf2E7ZfS">kevin turpin</a>
+</p>
+
+<p> and even produced a full video (here's a snippet):</p>
+<div class="video-container">
+    <iframe 
+        src="https://www.youtube.com/embed/MAvHgmewRDM" 
+        frameborder="0" 
+        allow="autoplay; encrypted-media" 
+        allowfullscreen>
+    </iframe>
+</div>
+<p class="video-caption">
+    animated by: 
+    <a href="https://www.behance.net/feluc2d">Lucas</a>, 
+    <a href="https://www.artstation.com/macarhonee">Rhonee</a>, & 
+    <a href="https://vimeo.com/1084935219?fl=pl&fe=sh">Sergio</a>
+</p>
+<p>But shortly after, I had surgery and everything stopped. I'm recovered now, we're back, and we're going all in focusing on <a href="https://www.youtube.com/watch?v=MAvHgmewRDM" >Primate animation style.</a></p>
+        
+        <p>Right now the studio is just three of us:</p>
+        <ul>
+            <li><strong>Shay:</strong> founder & writer (me)</li>
+            <li><strong>Tooba:</strong> writer</li>
+            <li><strong>Jay:</strong> email manager</li>
+        </ul>
+        
+        <p>We have no office, no managers, and no health insurance yet. I’ll be straight with you: we’re brand new. But what we do have is a clear direction and a work style most studios don’t.</p>
+
+        <h2>our workstyle</h2>
+        
+        <p>We’re staying small on purpose.</p>
+        <p>Big teams sacrifice quality and underpay people. I've seen it happen over and over. Besides, our <a href="https://www.youtube.com/watch?v=MAvHgmewRDM" >animation style</a> is dumb simple so we don’t need many people anyway.</p>
+        <p>We are laid back. Work whenever, wherever. All I ask is that you finish your part before the deadlines.</p>
+<p>And as our channel grows, your pay grows. It makes no sense why I should keep our team's pay the same when the studio is making more.</p>
+        <p>In short: animate well and you’ll be paid well. It’s really that simple.</p>
+
+        <h3 style="margin-top: 40px; margin-bottom: 20px;">the 10 commandments</h3>
+        <ol class="commandments">
+            <li>we don’t do interviews</li>
+            <li>we don’t do meetings</li>
+            <li>work whenever you want</li>
+            <li>we make decisions in Discord</li>
+            <li>degrees and portfolios are cute</li>
+            <li>if it’s not simple, it’s wrong</li>
+            <li>good work = more pay</li>
+            <li>comedy is the highest resolution</li>
+            <li>if you need micromanaging, go work at Dairy Queen</li>
+            <li>are you seriously reading this?</li>
+        </ol>
+    </section>
+
+    <section class="container" id="jobs">
+        <h2>jobs</h2>
+        
+        <div style="border: 6px solid #000; padding: 40px; box-shadow: 10px 10px 0px #000;">
+            <h3>open roles</h3>
+            <p style="font-size: 0.9em; text-transform: uppercase; color: #32CD32;">actively hiring as of march 2026</p>
+            
+            <p>Right now, we are looking for one thing: <strong>funny 2D Animators.</strong></p>
+            <p>If you can take a script, draw/animate in the <a href="https://www.youtube.com/watch?v=MAvHgmewRDM" >Primate Economics style</a> and make it funny, you’re hired.</p>
+            
+            <p style="margin-top: 30px;"><a href="#contact" style="background: #000; color: #fff; padding: 10px 20px; text-decoration: none;">apply here</a></p>
+        </div>
+    </section>
+
+    <section class="container" id="contact" style="padding-bottom: 120px;">
+        <h2>faq</h2>
+
+        <details>
+            <summary>what kind of animation style do you do?</summary>
+            <div class="faq-answer"><a href="https://www.youtube.com/watch?v=MAvHgmewRDM" >Primate Economics style</a> is our exact style.</div>
+        </details>
+
+        <details>
+            <summary>who are you making videos for?</summary>
+            <div class="faq-answer">YouTube viewers who want to learn something without sitting through a TED Talk.</div>
+        </details>
+
+        <details>
+            <summary>what’s your hiring process like?</summary>
+            <div class="faq-answer">We don’t do interviews, review your portfolio, none of that. You do a short test animation, we watch it, and if it's what we're looking for we'll reach out. That's it.</div>
+        </details>
+
+        <details>
+            <summary>why a test instead of interviews?</summary>
+            <div class="faq-answer">Because interviews tell us nothing. Someone can talk well and animate badly. The test shows us exactly what we need to know in about the same amount of time. You also get to see if you like animating in our style.</div>
+        </details>
+
+        <details>
+            <summary>do I need to use specific animation software?</summary>
+            <div class="faq-answer">No. Use whatever makes you fast and effective.</div>
+        </details>
+
+        <details>
+            <summary>how much do you pay?</summary>
+            <div class="faq-answer">It depends on the quality and complexity of the work. We don't post a flat rate because we'd rather pay well for great work than anchor to a number that undersells good animators. What we can tell you: it's bi-weekly, we agree on the rate before you start, we don't lowball, and your rate goes up automatically as the channel grows.</div>
+        </details>
+
+        <details>
+            <summary>can I work remote?</summary>
+            <div class="faq-answer">Yes, work wherever, whenever. Just hit your deadlines.</div>
+        </details>
+
+        <details>
+            <summary>where are you located?</summary>
+            <div class="faq-answer">Nowhere. We are completely remote. We handle all communication, feedback, and decisions in a Discord server.</div>
+        </details>
+
+        <details>
+            <summary>do you offer benefits?</summary>
+            <div class="faq-answer">No. We are a brand new studio of three people. If you need health insurance and a 401k right now, apply elsewhere.</div>
+        </details>
+
+        <details>
+            <summary>how do I know this is a legit studio?</summary>
+            <div class="faq-answer">We're so new that "legit studio" is generous. We have a real website, a real YouTube channel in production, we freelanced a few artists and worked with animators. We're also <a href="https://www.artstation.com/the10thstudio5" >publicly listed on ArtStation</a>. I try to be as upfront as possible. If something feels off, walk away. I'm not here to steal 10 seconds of your animation.</div>
+        </details>
+
+        <h2 style="margin-top: 80px;">contact</h2>
+        
+        <p>If you want to apply for a job, go to the <a href="#jobs">jobs page</a>.</p>
+        <p>If you have a specific question that wasn’t answered in the <a href="#faq">FAQ</a>, you can email Jay.</p>
+        <p>Keep it short. If you write 5 paragraphs, my cat will be the one reviewing it. He can't read.</p>
+        
+        <p style="margin-top: 30px; font-size: 1.2rem;">email: jobs{at}the10thstudio{dot}com</p>
+    </section>
+
+</body>
+</html>
